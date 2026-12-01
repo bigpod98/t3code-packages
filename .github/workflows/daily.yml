@@ -160,8 +160,8 @@ jobs:
             env "PATH=$PATH" "MALLOC_ARENA_MAX=$MALLOC_ARENA_MAX" \
               /usr/bin/time -v make packages || {
                 build_status=$?
-                sudo journalctl --kernel --no-pager -n 60
-                sudo journalctl --unit=systemd-oomd --no-pager -n 30
+                sudo journalctl -k --no-pager -n 60 || true
+                sudo journalctl --unit=systemd-oomd --no-pager -n 30 || true
                 exit "$build_status"
               }
 

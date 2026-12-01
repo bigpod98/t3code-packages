@@ -86,7 +86,7 @@ check-config:
 
 $(SOURCE_ARCHIVE): | check-config
 	install -d "$(DOWNLOAD_DIR)"
-	curl --fail --location --output "$@" \
+	curl --fail --location --retry 3 --retry-all-errors --output "$@" \
 		"$(SOURCE_REPOSITORY)/archive/$(SOURCE_COMMIT).tar.gz"
 
 verify-source: $(SOURCE_ARCHIVE) | check-config
