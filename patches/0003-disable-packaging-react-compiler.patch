@@ -7,10 +7,7 @@ transformation; React Compiler is an optional memoization optimization.
 
 --- a/apps/web/vite.config.ts
 +++ b/apps/web/vite.config.ts
-@@ -331,7 +331,7 @@
-             ],
-           }),
-       tanstackRouter({ autoCodeSplitting: true }),
+@@ -334,4 +334,4 @@
 -      react({ compiler: true }),
 +      react({ compiler: false }),
        tailwindPlugins(bundledDev),
